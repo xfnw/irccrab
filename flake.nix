@@ -18,6 +18,9 @@
         naersk' = nixpkgs.legacyPackages.${system}.callPackage naersk { };
       in naersk'.buildPackage {
         src = ./.;
+        nativeBuildInputs = [ nixpkgs.legacyPackages.${system}.pkgconf ];
+        buildInputs = [ nixpkgs.legacyPackages.${system}.aws-lc ];
+        env.AWS_LC_SYS_USE_SYSTEM = true;
       };
       default = self.packages.${system}.irccrab;
     });
